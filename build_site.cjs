@@ -53,8 +53,8 @@ if (fs.existsSync(distAssets)) {
   console.log('✓ Synced dist/assets to root assets/');
 }
 
-// 4. Sync school/ and care/ to root
-for (const sub of ['school', 'care']) {
+// 4. Sync school/, care/, and register/ to root
+for (const sub of ['school', 'care', 'register']) {
   const distSub = path.join(distDir, sub);
   const rootSub = path.join(rootDir, sub);
   if (fs.existsSync(distSub)) {

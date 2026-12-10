@@ -26,6 +26,7 @@ import { MotherhoodRegistrationModal } from './MotherhoodRegistrationModal';
 
 interface WisdaCareHubProps {
   onOpenEnquiry: (division?: Division, interest?: string) => void;
+  autoOpenRegistration?: boolean;
 }
 
 const ICON_MAP: Record<string, React.ReactNode> = {
@@ -39,8 +40,17 @@ const ICON_MAP: Record<string, React.ReactNode> = {
   Building2: <Building2 className="w-5 h-5" />
 };
 
-export const WisdaCareHub: React.FC<WisdaCareHubProps> = ({ onOpenEnquiry }) => {
-  const [registrationOpen, setRegistrationOpen] = useState(false);
+export const WisdaCareHub: React.FC<WisdaCareHubProps> = ({ 
+  onOpenEnquiry,
+  autoOpenRegistration = false 
+}) => {
+  const [registrationOpen, setRegistrationOpen] = useState(autoOpenRegistration);
+
+  React.useEffect(() => {
+    if (autoOpenRegistration) {
+      setRegistrationOpen(true);
+    }
+  }, [autoOpenRegistration]);
   return (
     <section id="wisdacare" className="py-12 sm:py-16 lg:py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
@@ -390,7 +400,7 @@ export const WisdaCareHub: React.FC<WisdaCareHubProps> = ({ onOpenEnquiry }) => 
                             className="px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-[#168038] hover:bg-[#136e2f] shadow-xs flex items-center gap-1.5 transition-all active:scale-95 whitespace-nowrap cursor-pointer"
                           >
                             <MessageCircle className="w-3.5 h-3.5" />
-                            <span>Register via WhatsApp</span>
+                            <span>Register via WhatsApp Form</span>
                           </button>
                         </div>
                       ) : (
@@ -413,7 +423,7 @@ export const WisdaCareHub: React.FC<WisdaCareHubProps> = ({ onOpenEnquiry }) => 
                   className="px-6 py-3.5 rounded-xl font-semibold text-xs sm:text-sm text-white bg-[#168038] hover:bg-[#136e2f] shadow-md shadow-emerald-700/20 active:scale-[0.99] transition-all flex items-center gap-2 cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  <span>Register for Dec 12 Webinar via WhatsApp ({WISDACARE_PHONE_DISPLAY}) ↗</span>
+                  <span>Register via WhatsApp Form ({WISDACARE_PHONE_DISPLAY}) ↗</span>
                 </button>
 
                 <button
@@ -444,7 +454,12 @@ export const WisdaCareHub: React.FC<WisdaCareHubProps> = ({ onOpenEnquiry }) => 
       {/* Motherhood Diaries Episode 2 Registration Modal */}
       <MotherhoodRegistrationModal
         isOpen={registrationOpen}
-        onClose={() => setRegistrationOpen(false)}
+        onClose={() => {
+          setRegistrationOpen(false);
+          if (window.location.hash.toLowerCase().includes('register')) {
+            window.location.hash = '#care';
+          }
+        }}
       />
     </section>
   );

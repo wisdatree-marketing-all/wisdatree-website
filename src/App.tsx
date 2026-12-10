@@ -28,6 +28,7 @@ export default function App() {
   const [careersRole, setCareersRole] = useState<string>('Tamil Language Educator / Tutor');
   const [policyKey, setPolicyKey] = useState<'rescheduling' | 'refund' | 'privacy' | null>(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [autoOpenRegistration, setAutoOpenRegistration] = useState(false);
 
   // Sync routing from URL hash and pathname
   useEffect(() => {
@@ -35,20 +36,29 @@ export default function App() {
       const hash = window.location.hash.toLowerCase();
       const path = window.location.pathname.toLowerCase();
 
-      if (path.includes('/school') || hash.includes('school')) {
+      if (path.includes('/register') || hash.includes('register')) {
+        setActiveView('care');
+        setAutoOpenRegistration(true);
+        document.title = 'Register via WhatsApp Form | Motherhood Diaries Episode 2 - WisdaCare';
+      } else if (path.includes('/school') || hash.includes('school')) {
         setActiveView('school');
+        setAutoOpenRegistration(false);
         document.title = 'WisdaSchool | Live Online Tamil, Hindi, Malayalam, Bharatanatyam & STEM - Wisdatree';
       } else if (path.includes('/care') || hash.includes('care')) {
         setActiveView('care');
+        setAutoOpenRegistration(false);
         document.title = 'WisdaCare | Doctor-Guided Maternal Health & Motherhood Diaries Webinars - Wisdatree';
       } else if (path.includes('/career') || hash.includes('career')) {
         setActiveView('careers');
+        setAutoOpenRegistration(false);
         document.title = 'Careers at Wisdatree | Educator & Faculty Recruitment';
       } else if (path.includes('/about') || hash.includes('about')) {
         setActiveView('about');
+        setAutoOpenRegistration(false);
         document.title = 'About Wisdatree | Holistic Learning & Family Wellbeing Ecosystem';
       } else {
         setActiveView('home');
+        setAutoOpenRegistration(false);
         document.title = 'Wisdatree | WisdaSchool (Tamil, Arts & STEM) & WisdaCare (Health & Wellness)';
       }
     };
@@ -224,7 +234,7 @@ export default function App() {
                 </div>
               </div>
             </div>
-            <WisdaCareHub onOpenEnquiry={handleOpenEnquiry} />
+            <WisdaCareHub onOpenEnquiry={handleOpenEnquiry} autoOpenRegistration={autoOpenRegistration} />
           </>
         )}
 
