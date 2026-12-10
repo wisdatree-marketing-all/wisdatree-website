@@ -1,15 +1,18 @@
 import React, { useState } from 'react';
 import { X, MessageCircle, Calendar, Clock, HeartPulse, CheckCircle2, AlertCircle, Copy, Check, MapPin, Globe, Share2 } from 'lucide-react';
 import { WISDACARE_PHONE, WISDACARE_PHONE_DISPLAY } from '../data/contactData';
+import { CURRENT_EPISODE, ActiveEpisodeDetails } from '../data/careData';
 
 interface MotherhoodRegistrationModalProps {
   isOpen: boolean;
   onClose: () => void;
+  episode?: ActiveEpisodeDetails;
 }
 
 export const MotherhoodRegistrationModal: React.FC<MotherhoodRegistrationModalProps> = ({
   isOpen,
-  onClose
+  onClose,
+  episode = CURRENT_EPISODE
 }) => {
   const [fullName, setFullName] = useState('');
   const [trimester, setTrimester] = useState('1st Trimester (Weeks 1 to 12)');
@@ -24,11 +27,11 @@ export const MotherhoodRegistrationModal: React.FC<MotherhoodRegistrationModalPr
 
   const buildWhatsAppMessage = (name: string, tri: string, userCity: string, userCountry: string, userPhone: string, question: string) => {
     return `Hello WisdaCare! I would like to register for:
-*Motherhood Diaries – Episode 2: Two Pink Lines. Now What?*
+*${episode.title}*
 
-📅 Date: December 12 (11 AM – 12 PM IST)
-🩺 With: Dr. Nandhini
-🎟 Entry: FREE (For Mom-to-be & Dad-to-be)
+📅 Date: ${episode.date} (${episode.time})
+🩺 With: ${episode.doctor}
+🎟 Entry: ${episode.badge} (${episode.audience})
 
 *Participant Registration Details:*
 • Name: ${name}
@@ -36,9 +39,9 @@ export const MotherhoodRegistrationModal: React.FC<MotherhoodRegistrationModalPr
 • City: ${userCity || 'Not specified'}
 • Country: ${userCountry || 'India'}
 • WhatsApp Number: ${userPhone || 'Provided via WhatsApp'}
-• Question for Dr. Nandhini: ${question.trim() ? question.trim() : 'I will ask during the live session'}
+• Question for ${episode.doctor}: ${question.trim() ? question.trim() : 'I will ask during the live session'}
 
-"Every pregnancy comes with questions, doubts and new experiences. Whether it's your first pregnancy or you've been through it before, every journey can bring something new to learn. Your pregnancy questions deserve answers. Let's understand this journey together!"
+"${episode.quote}"
 
 Please reserve my seat and send me the webinar join link!`;
   };
@@ -70,12 +73,12 @@ Please reserve my seat and send me the webinar join link!`;
 
   const handleDirectQuickRegister = () => {
     const quickMsg = `Hello WisdaCare! I would like to register for:
-*Motherhood Diaries – Episode 2: Two Pink Lines. Now What?*
-📅 December 12 | 11 AM – 12 PM IST
-🩺 With Dr. Nandhini
-🎟 FREE Webinar (For Mom-to-be & Dad-to-be)
+*${episode.title}*
+📅 ${episode.date} | ${episode.time}
+🩺 With ${episode.doctor}
+🎟 ${episode.badge} (${episode.audience})
 
-"Every pregnancy comes with questions, doubts and new experiences. Your pregnancy questions deserve answers. Let's understand this journey together!"
+"${episode.quote}"
 
 Please reserve my seat and send me the webinar link!`;
     const waUrl = `https://wa.me/${WISDACARE_PHONE}?text=${encodeURIComponent(quickMsg)}`;
@@ -90,7 +93,7 @@ Please reserve my seat and send me the webinar link!`;
         <div className="bg-gradient-to-r from-[#0a2558] via-[#0d3468] to-[#168038] text-white p-5 sm:p-6 shrink-0 relative">
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+            className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
             aria-label="Close"
           >
             <X className="w-5 h-5" />
@@ -102,26 +105,26 @@ Please reserve my seat and send me the webinar link!`;
           </div>
 
           <h3 className="text-xl sm:text-2xl font-extrabold text-white leading-tight">
-            Motherhood Diaries – Episode 2
+            {episode.series} – {episode.episode}
           </h3>
           <p className="text-emerald-200 text-sm font-semibold mt-0.5">
-            Two Pink Lines. Now What?
+            {episode.shortTitle}
           </p>
 
           <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-white/90">
             <span className="flex items-center gap-1 bg-white/15 px-2.5 py-1 rounded-lg">
               <Calendar className="w-3.5 h-3.5 text-emerald-300" />
-              <span>December 12</span>
+              <span>{episode.date}</span>
             </span>
             <span className="flex items-center gap-1 bg-white/15 px-2.5 py-1 rounded-lg">
               <Clock className="w-3.5 h-3.5 text-emerald-300" />
-              <span>11 AM – 12 PM IST</span>
+              <span>{episode.time}</span>
             </span>
             <span className="flex items-center gap-1 bg-emerald-500/30 px-2.5 py-1 rounded-lg font-bold text-amber-300 border border-emerald-400/30">
-              <span>With Dr. Nandhini</span>
+              <span>With {episode.doctor}</span>
             </span>
             <span className="px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-200 font-bold">
-              100% Free
+              {episode.badge}
             </span>
           </div>
         </div>
@@ -131,13 +134,13 @@ Please reserve my seat and send me the webinar link!`;
           {/* Quote / Invitation Note */}
           <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 leading-relaxed space-y-1">
             <p className="font-semibold text-emerald-900">
-              "Every pregnancy comes with questions, doubts and new experiences. Whether it's your first pregnancy or you've been through it before, every journey can bring something new to learn."
+              "{episode.summaryText}"
             </p>
             <p className="text-[11px] text-emerald-800">
-              Join Dr. Nandhini to understand <strong>early pregnancy doubts, food and nutrition, safe exercise, common symptoms and warning signs</strong>.
+              Join {episode.doctor} to understand <strong>{episode.discussionPoints}</strong>.
             </p>
             <div className="pt-1 text-[11px] font-bold text-[#168038]">
-              For Mom-to-be &amp; Dad-to-be · Send details below to receive your webinar access link.
+              {episode.audience} · Send details below to receive your webinar access link.
             </div>
           </div>
 

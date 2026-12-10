@@ -18,7 +18,7 @@ import {
   Clock,
   Play
 } from 'lucide-react';
-import { CARE_TOPICS, WEBINAR_FEATURE, EPISODE_2_DETAILS } from '../data/careData';
+import { CARE_TOPICS, WEBINAR_FEATURE, CURRENT_EPISODE } from '../data/careData';
 import { CareTopic, Division } from '../types';
 import { WISDACARE_PHONE, WISDACARE_PHONE_DISPLAY } from '../data/contactData';
 import wisdacareLifecycleBanner from '../assets/images/wisdacare_lifecycle_banner.jpg';
@@ -206,32 +206,32 @@ export const WisdaCareHub: React.FC<WisdaCareHubProps> = ({
                 </div>
 
                 <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                  Motherhood Diaries – Episode 2: Two Pink Lines. Now What?
+                  {CURRENT_EPISODE.title}
                 </h3>
                 
                 <p className="text-emerald-200 text-sm sm:text-base font-semibold">
-                  A FREE first-trimester webinar with Dr. Nandhini · For Mom-to-be &amp; Dad-to-be
+                  A {CURRENT_EPISODE.type} with {CURRENT_EPISODE.doctor} · {CURRENT_EPISODE.audience}
                 </p>
 
                 <div className="flex flex-wrap gap-2 text-xs pt-1">
                   <span className="px-3 py-1.5 rounded-xl bg-white/10 text-white font-medium flex items-center gap-1.5">
                     <Calendar className="w-3.5 h-3.5 text-emerald-300" />
-                    <span>December 12</span>
+                    <span>{CURRENT_EPISODE.date}</span>
                   </span>
                   <span className="px-3 py-1.5 rounded-xl bg-white/10 text-white font-medium flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5 text-emerald-300" />
-                    <span>11 AM – 12 PM IST</span>
+                    <span>{CURRENT_EPISODE.time}</span>
                   </span>
                   <span className="px-3 py-1.5 rounded-xl bg-emerald-500/30 text-emerald-200 font-bold border border-emerald-400/30">
-                    With Dr. Nandhini
+                    With {CURRENT_EPISODE.doctor}
                   </span>
                   <span className="px-3 py-1.5 rounded-xl bg-amber-400/20 text-amber-300 font-bold border border-amber-400/30">
-                    100% Free
+                    {CURRENT_EPISODE.badge}
                   </span>
                 </div>
 
                 <p className="text-xs sm:text-sm text-slate-200 leading-relaxed pt-1">
-                  "Every pregnancy comes with questions, doubts and new experiences. Whether it's your first pregnancy or you've been through it before, every journey can bring something new to learn. Join Dr. Nandhini where we discuss early pregnancy doubts, food and nutrition, exercise, common symptoms and warning signs. Your pregnancy questions deserve answers. Let's understand this journey together!"
+                  "{CURRENT_EPISODE.description}"
                 </p>
               </div>
 
@@ -245,7 +245,7 @@ export const WisdaCareHub: React.FC<WisdaCareHubProps> = ({
                 </button>
 
                 <a
-                  href={EPISODE_2_DETAILS.whatsappUrl}
+                  href={CURRENT_EPISODE.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-5 py-3 rounded-2xl font-bold text-xs text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-colors flex items-center justify-center gap-2 whitespace-nowrap"

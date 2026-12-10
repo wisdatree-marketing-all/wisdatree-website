@@ -88,8 +88,29 @@ export interface WebinarEvent {
   description?: string;
 }
 
-export const EPISODE_2_DETAILS = {
+export interface ActiveEpisodeDetails {
+  episode: string;
+  series: string;
+  title: string;
+  shortTitle: string;
+  date: string;
+  dateFull: string;
+  time: string;
+  doctor: string;
+  audience: string;
+  type: string;
+  badge: string;
+  quote: string;
+  summaryText: string;
+  discussionPoints: string;
+  description: string;
+  phone: string;
+  whatsappUrl: string;
+}
+
+export const CURRENT_EPISODE: ActiveEpisodeDetails = {
   episode: 'Episode 2',
+  series: 'Motherhood Diaries',
   title: 'Motherhood Diaries – Episode 2: Two Pink Lines. Now What?',
   shortTitle: 'Two Pink Lines. Now What?',
   date: 'December 12',
@@ -98,7 +119,10 @@ export const EPISODE_2_DETAILS = {
   doctor: 'Dr. Nandhini',
   audience: 'For Mom-to-be & Dad-to-be',
   type: 'FREE first-trimester webinar',
+  badge: '100% Free',
   quote: "Your pregnancy questions deserve answers. Let's understand this journey together!",
+  summaryText: "Every pregnancy comes with questions, doubts and new experiences. Whether it's your first pregnancy or you've been through it before, every journey can bring something new to learn.",
+  discussionPoints: 'early pregnancy doubts, food and nutrition, exercise, common symptoms and warning signs',
   description: "Every pregnancy comes with questions, doubts and new experiences. Whether it's your first pregnancy or you've been through it before, every journey can bring something new to learn. Join Motherhood Diaries – Episode 2: Two Pink Lines. Now What? – a FREE first-trimester webinar with Dr. Nandhini, where we discuss early pregnancy doubts, food and nutrition, exercise, common symptoms and warning signs. For Mom-to-be & Dad-to-be. December 12, 11 AM – 12 PM IST with Dr. Nandhini. Your pregnancy questions deserve answers. Let's understand this journey together!",
   phone: '9344010644',
   whatsappUrl: `https://wa.me/919344010644?text=${encodeURIComponent(`Hello WisdaCare! I would like to register for:
@@ -111,6 +135,9 @@ export const EPISODE_2_DETAILS = {
 
 Please reserve my seat and send me the webinar link!`)}`
 };
+
+// Backwards-compatible alias
+export const EPISODE_2_DETAILS = CURRENT_EPISODE;
 
 export const WEBINAR_CALENDAR: WebinarEvent[] = [
   {
