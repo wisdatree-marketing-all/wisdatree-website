@@ -1,5 +1,14 @@
 import React from 'react';
-import { Sparkles, Heart, GraduationCap, Compass, Globe2, ArrowRight } from 'lucide-react';
+import { Sparkles, Heart, GraduationCap, Compass, Globe2, ArrowRight, MapPin, Phone, Mail, ExternalLink } from 'lucide-react';
+import { 
+  WISDATREE_PHONE, 
+  WISDATREE_PHONE_DISPLAY, 
+  WISDACARE_PHONE, 
+  WISDACARE_PHONE_DISPLAY, 
+  BUSINESS_EMAIL, 
+  OFFICE_ADDRESS, 
+  GOOGLE_MAPS_SEARCH_URL 
+} from '../data/contactData';
 
 interface AboutSectionProps {
   onOpenEnquiry: () => void;
@@ -75,6 +84,71 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenEnquiry, onOpe
               >
                 Explore Career Opportunities
               </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Registered Headquarters & Contact Information Card */}
+        <div className="rounded-3xl bg-slate-50 border border-slate-200/90 p-6 sm:p-8">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div className="md:col-span-6 space-y-2">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#168038]">
+                <MapPin className="w-4 h-4 text-emerald-600" />
+                <span>Headquarters &amp; Registered Office</span>
+              </div>
+              <h3 className="text-xl sm:text-2xl font-extrabold text-[#0a2558]">
+                Wisdatree Global Ecosystem
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-lg">
+                {OFFICE_ADDRESS}
+              </p>
+              <a
+                href={GOOGLE_MAPS_SEARCH_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#168038] hover:underline pt-1"
+              >
+                <span>Open in Google Maps</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+
+            <div className="md:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2 md:pt-0">
+              <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-1">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
+                  Wisdatree &amp; WisdaSchool
+                </span>
+                <a
+                  href={`https://wa.me/${WISDATREE_PHONE}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-extrabold text-[#168038] text-base hover:underline block flex items-center gap-1.5"
+                >
+                  <Phone className="w-3.5 h-3.5" />
+                  <span>{WISDATREE_PHONE_DISPLAY}</span>
+                </a>
+                <span className="text-[11px] text-slate-500 block">
+                  Admissions, Language &amp; Arts
+                </span>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-1">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
+                  WisdaCare Health Desk
+                </span>
+                <a
+                  href={`https://wa.me/${WISDACARE_PHONE}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-extrabold text-[#0a2558] text-base hover:underline block flex items-center gap-1.5"
+                >
+                  <Phone className="w-3.5 h-3.5" />
+                  <span>{WISDACARE_PHONE_DISPLAY}</span>
+                </a>
+                <span className="text-[11px] text-slate-500 block">
+                  Doctor Q&amp;A &amp; Motherhood Diaries
+                </span>
+              </div>
             </div>
           </div>
         </div>

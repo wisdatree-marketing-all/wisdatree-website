@@ -1,6 +1,13 @@
 import React, { useState } from 'react';
-import { MessageCircle, Menu, X, Sparkles, HeartPulse, GraduationCap, Briefcase, FileText } from 'lucide-react';
+import { MessageCircle, Menu, X, Sparkles, HeartPulse, GraduationCap, Briefcase, FileText, Phone, MapPin } from 'lucide-react';
 import { Division } from '../types';
+import { 
+  WISDATREE_PHONE, 
+  WISDATREE_PHONE_DISPLAY, 
+  WISDACARE_PHONE, 
+  WISDACARE_PHONE_DISPLAY, 
+  OFFICE_ADDRESS 
+} from '../data/contactData';
 
 interface NavbarProps {
   activeView: 'home' | 'school' | 'care' | 'about' | 'careers';
@@ -26,6 +33,53 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all shadow-2xs">
+      {/* Top Utility Contact Bar */}
+      <div className="bg-slate-900 text-slate-300 text-[11px] py-1.5 px-4 border-b border-slate-800">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+          <div className="flex items-center gap-4 flex-wrap">
+            <div className="flex items-center gap-1.5">
+              <MapPin className="w-3 h-3 text-emerald-400 shrink-0" />
+              <span>Bollineni Hillside, Perumbakkam, Chennai</span>
+            </div>
+            <div className="hidden sm:flex items-center gap-1.5">
+              <Phone className="w-3 h-3 text-emerald-400 shrink-0" />
+              <span className="text-slate-400">Wisdatree / School:</span>
+              <a
+                href={`https://wa.me/${WISDATREE_PHONE}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white hover:text-emerald-400 font-bold"
+              >
+                {WISDATREE_PHONE_DISPLAY}
+              </a>
+            </div>
+            <div className="hidden md:flex items-center gap-1.5">
+              <Phone className="w-3 h-3 text-blue-400 shrink-0" />
+              <span className="text-slate-400">WisdaCare:</span>
+              <a
+                href={`https://wa.me/${WISDACARE_PHONE}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white hover:text-blue-400 font-bold"
+              >
+                {WISDACARE_PHONE_DISPLAY}
+              </a>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="text-slate-400 hidden sm:inline">Online Classes &amp; Maternal Care</span>
+            <a
+              href={`https://wa.me/${WISDATREE_PHONE}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-emerald-400 hover:text-emerald-300 font-bold sm:hidden"
+            >
+              📞 {WISDATREE_PHONE_DISPLAY}
+            </a>
+          </div>
+        </div>
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-6 h-20">
           {/* Zone 1: Brand Wordmark / Logo */}
@@ -195,7 +249,20 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           </div>
 
-          <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
+          <div className="pt-3 border-t border-slate-100 flex flex-col gap-2 text-xs">
+            <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 space-y-1">
+              <div className="font-semibold text-slate-900 flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-emerald-600" />
+                <span>Bollineni Hillside, Perumbakkam, Chennai</span>
+              </div>
+              <div className="text-[11px] text-slate-500">
+                Wisdatree: <strong className="text-slate-800">{WISDATREE_PHONE_DISPLAY}</strong>
+              </div>
+              <div className="text-[11px] text-slate-500">
+                WisdaCare: <strong className="text-slate-800">{WISDACARE_PHONE_DISPLAY}</strong>
+              </div>
+            </div>
+
             <button
               onClick={() => {
                 setMobileMenuOpen(false);

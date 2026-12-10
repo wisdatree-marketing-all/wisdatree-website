@@ -1,7 +1,17 @@
 import React from 'react';
-import { MessageCircle, Mail, Phone, ExternalLink, ShieldCheck, HeartPulse, GraduationCap } from 'lucide-react';
-import { SCHOOL_PHONE_DISPLAY, BUSINESS_EMAIL } from './EnquiryModal';
-import { CARE_PHONE_DISPLAY } from '../data/careData';
+import { MessageCircle, Mail, Phone, ExternalLink, ShieldCheck, HeartPulse, GraduationCap, MapPin } from 'lucide-react';
+import { 
+  WISDATREE_PHONE, 
+  WISDATREE_PHONE_DISPLAY, 
+  WISDASCHOOL_PHONE, 
+  WISDASCHOOL_PHONE_DISPLAY, 
+  WISDACARE_PHONE, 
+  WISDACARE_PHONE_DISPLAY, 
+  BUSINESS_EMAIL, 
+  OFFICE_ADDRESS, 
+  OFFICE_ADDRESS_PARTS, 
+  GOOGLE_MAPS_SEARCH_URL 
+} from '../data/contactData';
 
 interface FooterProps {
   onNavigate: (view: 'home' | 'school' | 'care' | 'about' | 'careers') => void;
@@ -123,7 +133,7 @@ export const Footer: React.FC<FooterProps> = ({
             </ul>
           </div>
 
-          {/* Col 4: Official Social & Contact */}
+          {/* Col 4: Official Social */}
           <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-white">
               Official Channels
@@ -174,25 +184,68 @@ export const Footer: React.FC<FooterProps> = ({
                 </a>
               </li>
             </ul>
+          </div>
 
-            <div className="pt-2 text-[11px] text-slate-400 space-y-1">
-              <div>
-                <strong className="text-slate-300">School / Careers:</strong>{' '}
-                <a href={`https://wa.me/917010100644`} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400">
-                  {SCHOOL_PHONE_DISPLAY}
+          {/* Col 5: Registered Address & Direct Phone Lines */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-white">
+              Office &amp; Contact
+            </h4>
+            <div className="text-xs space-y-3 text-slate-300">
+              <div className="space-y-1">
+                <div className="flex items-start gap-1.5 text-slate-300">
+                  <MapPin className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                  <span className="font-semibold text-white">Registered Address:</span>
+                </div>
+                <p className="text-[11px] text-slate-400 pl-5 leading-relaxed">
+                  {OFFICE_ADDRESS}
+                </p>
+                <a
+                  href={GOOGLE_MAPS_SEARCH_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[11px] text-emerald-400 hover:text-emerald-300 pl-5 inline-flex items-center gap-1"
+                >
+                  <span>View on Google Maps</span>
+                  <ExternalLink className="w-2.5 h-2.5" />
                 </a>
               </div>
-              <div>
-                <strong className="text-slate-300">WisdaCare:</strong>{' '}
-                <a href={`https://wa.me/919344010644`} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400">
-                  {CARE_PHONE_DISPLAY}
-                </a>
-              </div>
-              <div>
-                <strong className="text-slate-300">Email:</strong>{' '}
-                <a href={`mailto:${BUSINESS_EMAIL}`} className="hover:text-emerald-400">
-                  {BUSINESS_EMAIL}
-                </a>
+
+              <div className="pt-1 border-t border-slate-800 space-y-1.5 text-[11px]">
+                <div className="flex items-center gap-1.5">
+                  <Phone className="w-3 h-3 text-emerald-400 shrink-0" />
+                  <span className="text-slate-400">Wisdatree / School:</span>
+                  <a
+                    href={`https://wa.me/${WISDATREE_PHONE}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white hover:text-emerald-400 font-medium"
+                  >
+                    {WISDATREE_PHONE_DISPLAY}
+                  </a>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <Phone className="w-3 h-3 text-blue-400 shrink-0" />
+                  <span className="text-slate-400">WisdaCare:</span>
+                  <a
+                    href={`https://wa.me/${WISDACARE_PHONE}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white hover:text-emerald-400 font-medium"
+                  >
+                    {WISDACARE_PHONE_DISPLAY}
+                  </a>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <Mail className="w-3 h-3 text-amber-400 shrink-0" />
+                  <span className="text-slate-400">Email:</span>
+                  <a
+                    href={`mailto:${BUSINESS_EMAIL}`}
+                    className="text-white hover:text-emerald-400 font-medium"
+                  >
+                    {BUSINESS_EMAIL}
+                  </a>
+                </div>
               </div>
             </div>
           </div>

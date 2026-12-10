@@ -1,7 +1,8 @@
 import { CareTopic } from '../types';
+import { WISDACARE_PHONE, WISDACARE_PHONE_DISPLAY } from './contactData';
 
-export const CARE_PHONE = '919344010644';
-export const CARE_PHONE_DISPLAY = '+91 93440 10644';
+export const CARE_PHONE = WISDACARE_PHONE;
+export const CARE_PHONE_DISPLAY = WISDACARE_PHONE_DISPLAY;
 
 export const CARE_TOPICS: CareTopic[] = [
   {
@@ -82,27 +83,76 @@ export interface WebinarEvent {
   statusBadge: string;
   topicHighlights: string[];
   speakers: string;
+  audience: string;
   actionText: string;
+  description?: string;
 }
+
+export const EPISODE_2_DETAILS = {
+  episode: 'Episode 2',
+  title: 'Motherhood Diaries – Episode 2: Two Pink Lines. Now What?',
+  shortTitle: 'Two Pink Lines. Now What?',
+  date: 'December 12',
+  dateFull: 'December 12, 2026',
+  time: '11 AM – 12 PM IST',
+  doctor: 'Dr. Nandhini',
+  audience: 'For Mom-to-be & Dad-to-be',
+  type: 'FREE first-trimester webinar',
+  quote: "Your pregnancy questions deserve answers. Let's understand this journey together!",
+  description: "Every pregnancy comes with questions, doubts and new experiences. Whether it's your first pregnancy or you've been through it before, every journey can bring something new to learn. Join Motherhood Diaries – Episode 2: Two Pink Lines. Now What? – a FREE first-trimester webinar with Dr. Nandhini, where we discuss early pregnancy doubts, food and nutrition, exercise, common symptoms and warning signs. For Mom-to-be & Dad-to-be. December 12, 11 AM – 12 PM IST with Dr. Nandhini. Your pregnancy questions deserve answers. Let's understand this journey together!",
+  phone: '9344010644',
+  whatsappUrl: `https://wa.me/919344010644?text=${encodeURIComponent(`Hello WisdaCare! I would like to register for:
+*Motherhood Diaries – Episode 2: Two Pink Lines. Now What?*
+📅 December 12 | 11 AM – 12 PM IST
+🩺 With Dr. Nandhini
+🎟 FREE Webinar (For Mom-to-be & Dad-to-be)
+
+"Every pregnancy comes with questions, doubts and new experiences. Your pregnancy questions deserve answers. Let's understand this journey together!"
+
+Please reserve my seat and send me the webinar link!`)}`
+};
 
 export const WEBINAR_CALENDAR: WebinarEvent[] = [
   {
+    id: 'webinar-dec-12',
+    series: 'Motherhood Diaries · Episode 2',
+    title: 'Two Pink Lines. Now What?',
+    dateStr: 'December 12, 2026',
+    dayNumber: '12',
+    monthShort: 'DEC',
+    time: '11:00 AM – 12:00 PM IST',
+    status: 'upcoming',
+    statusBadge: 'Upcoming Live Webinar · Free Entry',
+    audience: 'For Mom-to-be & Dad-to-be',
+    speakers: 'With Dr. Nandhini',
+    description: "Every pregnancy comes with questions, doubts and new experiences. Whether it's your first pregnancy or you've been through it before, every journey can bring something new to learn. Join Motherhood Diaries – Episode 2: Two Pink Lines. Now What? – a FREE first-trimester webinar with Dr. Nandhini, where we discuss early pregnancy doubts, food and nutrition, exercise, common symptoms and warning signs. Your pregnancy questions deserve answers. Let's understand this journey together!",
+    topicHighlights: [
+      'Early pregnancy doubts & first-trimester reassurance',
+      'Food & nutrition: essential micronutrients & managing morning sickness',
+      'Safe exercises & physical movement during pregnancy',
+      'Common symptoms & critical warning signs to watch for'
+    ],
+    actionText: 'Register Free for Dec 12 via WhatsApp'
+  },
+  {
     id: 'webinar-nov-1',
-    series: 'Motherhood Diaries · Edition 1',
+    series: 'Motherhood Diaries · Episode 1',
     title: 'Conception, Trimester Milestones & Maternal Mindset',
     dateStr: 'November 1, 2026',
     dayNumber: '01',
     monthShort: 'NOV',
     time: '11:00 AM IST',
     status: 'conducted',
-    statusBadge: 'Premiered Live on Nov 1 · Successfully Completed',
+    statusBadge: 'Episode 1 · Successfully Completed on Nov 1',
+    audience: 'For Expectant & New Mothers',
+    speakers: 'Handled & Designed by Certified Doctors',
+    description: 'Our inaugural live session covering early scans, maternal mindset, and nutrition.',
     topicHighlights: [
-      'Trimester 1 & 2 scan interpretation and clinical routine screenings',
-      'Evidence-based maternal nutrition & managing nausea with kitchen foods',
-      'Overcoming early pregnancy anxiety with gentle mindfulness'
+      'Trimester 1 & 2 scan interpretation and routine screenings',
+      'Evidence-based maternal nutrition with kitchen foods',
+      'Gentle mindfulness for early pregnancy'
     ],
-    speakers: 'Handled & Designed by Certified Obstetricians & Medical Practitioners',
-    actionText: 'Request Nov 1 Session Recap on WhatsApp'
+    actionText: 'Nov 1 Episode Concluded'
   }
 ];
 
@@ -120,7 +170,7 @@ export const WEBINAR_FEATURE = {
   ],
   image: '/assets/aistudio/Motherhood_Diaries_Wellness_Poster_c33e5d9c.png',
   calendar: WEBINAR_CALENDAR,
-  nextNotice: 'Future session dates and upcoming topics will be announced soon. Connect with us on WhatsApp (+91 93440 10644) to be notified first or request the Nov 1 session highlights.'
+  nextNotice: 'Next live session: December 12 (11 AM – 12 PM IST) with Dr. Nandhini. Tap Register to join via WhatsApp (+91 93440 10644).'
 };
 
 

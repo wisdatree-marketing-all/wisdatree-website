@@ -1,18 +1,27 @@
 import React, { useState, useEffect } from 'react';
 import { X, MessageCircle, Mail, CheckCircle2, Copy, AlertCircle, ShieldCheck, HeartPulse, GraduationCap } from 'lucide-react';
 import { Division, EnquiryData } from '../types';
-import { CARE_PHONE, CARE_PHONE_DISPLAY } from '../data/careData';
+import { 
+  WISDASCHOOL_PHONE, 
+  WISDASCHOOL_PHONE_DISPLAY, 
+  WISDACARE_PHONE, 
+  WISDACARE_PHONE_DISPLAY, 
+  BUSINESS_EMAIL as CONTACT_EMAIL,
+  OFFICE_ADDRESS 
+} from '../data/contactData';
 
-interface EnquiryModalProps {
+export const SCHOOL_PHONE = WISDASCHOOL_PHONE;
+export const SCHOOL_PHONE_DISPLAY = WISDASCHOOL_PHONE_DISPLAY;
+export const CARE_PHONE = WISDACARE_PHONE;
+export const CARE_PHONE_DISPLAY = WISDACARE_PHONE_DISPLAY;
+export const BUSINESS_EMAIL = CONTACT_EMAIL;
+
+export interface EnquiryModalProps {
   isOpen: boolean;
   onClose: () => void;
   defaultDivision?: Division;
   defaultInterest?: string;
 }
-
-export const SCHOOL_PHONE = '917010100644';
-export const SCHOOL_PHONE_DISPLAY = '+91 70101 00644';
-export const BUSINESS_EMAIL = 'marketing@wisdatree.com';
 
 const DIVISION_INTERESTS: Record<'WisdaSchool' | 'WisdaCare', string[]> = {
   WisdaSchool: [

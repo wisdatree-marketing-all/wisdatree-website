@@ -6,18 +6,18 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { WisdatreePortals } from './components/WisdatreePortals';
 import { WisdaSchoolHub } from './components/WisdaSchoolHub';
 import { WisdaCareHub } from './components/WisdaCareHub';
 import { CareersSection } from './components/CareersSection';
 import { AboutSection } from './components/AboutSection';
-import { SocialFeedSection } from './components/SocialFeedSection';
 import { Footer } from './components/Footer';
-import { EnquiryModal, SCHOOL_PHONE_DISPLAY } from './components/EnquiryModal';
+import { EnquiryModal } from './components/EnquiryModal';
 import { CareersModal } from './components/CareersModal';
 import { PolicyModal } from './components/PolicyModal';
 import { Division } from './types';
-import { MessageCircle, HeartPulse, GraduationCap, ArrowUp } from 'lucide-react';
-import { CARE_PHONE_DISPLAY } from './data/careData';
+import { MessageCircle, HeartPulse, GraduationCap, ArrowUp, ArrowLeft } from 'lucide-react';
+import { WISDASCHOOL_PHONE_DISPLAY, WISDACARE_PHONE_DISPLAY } from './data/contactData';
 
 export default function App() {
   const [activeView, setActiveView] = useState<'home' | 'school' | 'care' | 'about' | 'careers'>('home');
@@ -29,20 +29,37 @@ export default function App() {
   const [policyKey, setPolicyKey] = useState<'rescheduling' | 'refund' | 'privacy' | null>(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
 
-  // Sync hash routing if visitor uses URL hash
+  // Sync routing from URL hash and pathname
   useEffect(() => {
-    const handleHashChange = () => {
+    const handleLocationChange = () => {
       const hash = window.location.hash.toLowerCase();
-      if (hash.includes('school')) setActiveView('school');
-      else if (hash.includes('care')) setActiveView('care');
-      else if (hash.includes('career')) setActiveView('careers');
-      else if (hash.includes('about')) setActiveView('about');
-      else if (hash.includes('home')) setActiveView('home');
+      const path = window.location.pathname.toLowerCase();
+
+      if (path.includes('/school') || hash.includes('school')) {
+        setActiveView('school');
+        document.title = 'WisdaSchool | Live Online Tamil, Hindi, Malayalam, Bharatanatyam & STEM - Wisdatree';
+      } else if (path.includes('/care') || hash.includes('care')) {
+        setActiveView('care');
+        document.title = 'WisdaCare | Doctor-Guided Maternal Health & Motherhood Diaries Webinars - Wisdatree';
+      } else if (path.includes('/career') || hash.includes('career')) {
+        setActiveView('careers');
+        document.title = 'Careers at Wisdatree | Educator & Faculty Recruitment';
+      } else if (path.includes('/about') || hash.includes('about')) {
+        setActiveView('about');
+        document.title = 'About Wisdatree | Holistic Learning & Family Wellbeing Ecosystem';
+      } else {
+        setActiveView('home');
+        document.title = 'Wisdatree | WisdaSchool (Tamil, Arts & STEM) & WisdaCare (Health & Wellness)';
+      }
     };
 
-    handleHashChange();
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    handleLocationChange();
+    window.addEventListener('hashchange', handleLocationChange);
+    window.addEventListener('popstate', handleLocationChange);
+    return () => {
+      window.removeEventListener('hashchange', handleLocationChange);
+      window.removeEventListener('popstate', handleLocationChange);
+    };
   }, []);
 
   // Back to top scroll listener
@@ -57,8 +74,22 @@ export default function App() {
   const handleNavigate = (view: 'home' | 'school' | 'care' | 'about' | 'careers') => {
     setActiveView(view);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (view === 'home') window.location.hash = '';
-    else window.location.hash = `#${view}`;
+
+    if (view === 'home') {
+      window.location.hash = '';
+      document.title = 'Wisdatree | WisdaSchool (Tamil, Arts & STEM) & WisdaCare (Health & Wellness)';
+    } else {
+      window.location.hash = `#${view}`;
+      if (view === 'school') {
+        document.title = 'WisdaSchool | Live Online Tamil, Hindi, Malayalam, Bharatanatyam & STEM - Wisdatree';
+      } else if (view === 'care') {
+        document.title = 'WisdaCare | Doctor-Guided Maternal Health & Motherhood Diaries Webinars - Wisdatree';
+      } else if (view === 'about') {
+        document.title = 'About Wisdatree | Holistic Learning & Family Wellbeing Ecosystem';
+      } else if (view === 'careers') {
+        document.title = 'Careers at Wisdatree | Educator & Faculty Recruitment';
+      }
+    }
   };
 
   const handleOpenEnquiry = (division: Division = 'General', interest: string = '') => {
@@ -95,14 +126,17 @@ export default function App() {
       <main className="flex-1">
         {activeView === 'home' && (
           <>
+            {/* Main Wisdatree Ecosystem Overview */}
             <HeroSection
               onNavigate={handleNavigate}
               onOpenEnquiry={handleOpenEnquiry}
             />
-            <WisdaSchoolHub onOpenEnquiry={handleOpenEnquiry} />
-            <WisdaCareHub onOpenEnquiry={handleOpenEnquiry} />
-            <SocialFeedSection />
-            <CareersSection onOpenCareers={handleOpenCareers} />
+            {/* The 2-Pillar Gateway Section (WisdaSchool & WisdaCare Portals + Headquarters Contact) */}
+            <WisdatreePortals
+              onNavigate={handleNavigate}
+              onOpenEnquiry={handleOpenEnquiry}
+            />
+            {/* About Wisdatree & Vision */}
             <AboutSection
               onOpenEnquiry={() => handleOpenEnquiry('General')}
               onOpenCareers={() => handleOpenCareers()}
@@ -113,24 +147,39 @@ export default function App() {
         {activeView === 'school' && (
           <>
             {/* Dedicated WisdaSchool Hub View */}
-            <div className="bg-emerald-50/40 py-8 border-b border-emerald-100">
+            <div className="bg-emerald-50/50 py-8 border-b border-emerald-100">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div>
+                <div className="space-y-1">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#168038]">
-                    <GraduationCap className="w-4 h-4" />
-                    <span>WisdaSchool Dedicated Hub</span>
+                    <button
+                      onClick={() => handleNavigate('home')}
+                      className="hover:underline flex items-center gap-1 text-slate-500 hover:text-[#168038]"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                      <span>Wisdatree Home</span>
+                    </button>
+                    <span className="text-slate-300">/</span>
+                    <span className="flex items-center gap-1">
+                      <GraduationCap className="w-4 h-4" />
+                      <span>WisdaSchool Hub</span>
+                    </span>
                   </div>
-                  <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0a2558] mt-1">
+                  <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0a2558]">
                     Live Online Courses &amp; Structured Syllabi
                   </h1>
+                  <p className="text-xs sm:text-sm text-slate-600">
+                    Online Tamil, Hindi, Malayalam, Bharatanatyam, Carnatic Vocal, Math &amp; Science
+                  </p>
                 </div>
-                <button
-                  onClick={() => handleOpenEnquiry('WisdaSchool')}
-                  className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-[#168038] hover:bg-[#136e2f] shadow-xs flex items-center gap-2"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>Enquire on WhatsApp ({SCHOOL_PHONE_DISPLAY})</span>
-                </button>
+                <div className="flex items-center gap-3 flex-wrap">
+                  <button
+                    onClick={() => handleOpenEnquiry('WisdaSchool')}
+                    className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-[#168038] hover:bg-[#136e2f] shadow-xs flex items-center gap-2"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>Enquire on WhatsApp ({WISDASCHOOL_PHONE_DISPLAY})</span>
+                  </button>
+                </div>
               </div>
             </div>
             <WisdaSchoolHub onOpenEnquiry={handleOpenEnquiry} />
@@ -140,28 +189,42 @@ export default function App() {
         {activeView === 'care' && (
           <>
             {/* Dedicated WisdaCare Hub View */}
-            <div className="bg-blue-50/40 py-8 border-b border-blue-100">
+            <div className="bg-blue-50/50 py-8 border-b border-blue-100">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div>
+                <div className="space-y-1">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0a2558]">
-                    <HeartPulse className="w-4 h-4 text-emerald-600" />
-                    <span>WisdaCare Dedicated Hub</span>
+                    <button
+                      onClick={() => handleNavigate('home')}
+                      className="hover:underline flex items-center gap-1 text-slate-500 hover:text-[#0a2558]"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                      <span>Wisdatree Home</span>
+                    </button>
+                    <span className="text-slate-300">/</span>
+                    <span className="flex items-center gap-1">
+                      <HeartPulse className="w-4 h-4 text-emerald-600" />
+                      <span>WisdaCare Hub</span>
+                    </span>
                   </div>
-                  <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0a2558] mt-1">
+                  <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0a2558]">
                     Maternal Health, Wellness &amp; Doctor Q&amp;As
                   </h1>
+                  <p className="text-xs sm:text-sm text-slate-600">
+                    Certified Medical Practitioners · Signature Motherhood Diaries · Free Community Webinars
+                  </p>
                 </div>
-                <button
-                  onClick={() => handleOpenEnquiry('WisdaCare')}
-                  className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-[#168038] hover:bg-[#136e2f] shadow-xs flex items-center gap-2"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>Connect with WisdaCare ({CARE_PHONE_DISPLAY})</span>
-                </button>
+                <div className="flex items-center gap-3 flex-wrap">
+                  <button
+                    onClick={() => handleOpenEnquiry('WisdaCare')}
+                    className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-[#0a2558] hover:bg-[#081d45] shadow-xs flex items-center gap-2"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>Connect with WisdaCare ({WISDACARE_PHONE_DISPLAY})</span>
+                  </button>
+                </div>
               </div>
             </div>
             <WisdaCareHub onOpenEnquiry={handleOpenEnquiry} />
-            <SocialFeedSection />
           </>
         )}
 

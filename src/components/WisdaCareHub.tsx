@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { 
   HeartPulse, 
   MessageCircle, 
@@ -18,9 +18,11 @@ import {
   Clock,
   Play
 } from 'lucide-react';
-import { CARE_TOPICS, WEBINAR_FEATURE, CARE_PHONE_DISPLAY } from '../data/careData';
+import { CARE_TOPICS, WEBINAR_FEATURE, EPISODE_2_DETAILS } from '../data/careData';
 import { CareTopic, Division } from '../types';
+import { WISDACARE_PHONE, WISDACARE_PHONE_DISPLAY } from '../data/contactData';
 import wisdacareLifecycleBanner from '../assets/images/wisdacare_lifecycle_banner.jpg';
+import { MotherhoodRegistrationModal } from './MotherhoodRegistrationModal';
 
 interface WisdaCareHubProps {
   onOpenEnquiry: (division?: Division, interest?: string) => void;
@@ -38,6 +40,7 @@ const ICON_MAP: Record<string, React.ReactNode> = {
 };
 
 export const WisdaCareHub: React.FC<WisdaCareHubProps> = ({ onOpenEnquiry }) => {
+  const [registrationOpen, setRegistrationOpen] = useState(false);
   return (
     <section id="wisdacare" className="py-12 sm:py-16 lg:py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
@@ -74,8 +77,18 @@ export const WisdaCareHub: React.FC<WisdaCareHubProps> = ({ onOpenEnquiry }) => 
                 className="px-6 py-3 rounded-xl font-semibold text-xs sm:text-sm text-white bg-[#0a2558] hover:bg-[#081d45] shadow-xs transition-all flex items-center gap-2"
               >
                 <MessageCircle className="w-4 h-4" />
-                <span>Contact WisdaCare Doctors ({CARE_PHONE_DISPLAY})</span>
+                <span>Contact WisdaCare Doctors ({WISDACARE_PHONE_DISPLAY})</span>
               </button>
+
+              <a
+                href={`https://wa.me/${WISDACARE_PHONE}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-3 rounded-xl font-semibold text-xs sm:text-sm text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-colors flex items-center gap-2"
+              >
+                <MessageCircle className="w-4 h-4 text-emerald-600" />
+                <span>Chat on WhatsApp</span>
+              </a>
             </div>
           </div>
 
@@ -171,6 +184,68 @@ export const WisdaCareHub: React.FC<WisdaCareHubProps> = ({ onOpenEnquiry }) => 
 
         {/* Dedicated Webseries Section: Motherhood Diaries Under WisdaCare */}
         <div className="relative rounded-3xl overflow-hidden border-2 border-emerald-300/80 bg-gradient-to-br from-emerald-50/80 via-white to-blue-50/50 shadow-md p-6 sm:p-10">
+          {/* Featured Episode 2 Registration Hero Card */}
+          <div className="mb-10 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-emerald-950 via-[#0a2558] to-slate-950 text-white shadow-xl border-2 border-emerald-400/40 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+            
+            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="space-y-3 max-w-2xl">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold uppercase tracking-wider">
+                  <Radio className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
+                  <span>Registration Open · Live Webinar</span>
+                </div>
+
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                  Motherhood Diaries – Episode 2: Two Pink Lines. Now What?
+                </h3>
+                
+                <p className="text-emerald-200 text-sm sm:text-base font-semibold">
+                  A FREE first-trimester webinar with Dr. Nandhini · For Mom-to-be &amp; Dad-to-be
+                </p>
+
+                <div className="flex flex-wrap gap-2 text-xs pt-1">
+                  <span className="px-3 py-1.5 rounded-xl bg-white/10 text-white font-medium flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5 text-emerald-300" />
+                    <span>December 12</span>
+                  </span>
+                  <span className="px-3 py-1.5 rounded-xl bg-white/10 text-white font-medium flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 text-emerald-300" />
+                    <span>11 AM – 12 PM IST</span>
+                  </span>
+                  <span className="px-3 py-1.5 rounded-xl bg-emerald-500/30 text-emerald-200 font-bold border border-emerald-400/30">
+                    With Dr. Nandhini
+                  </span>
+                  <span className="px-3 py-1.5 rounded-xl bg-amber-400/20 text-amber-300 font-bold border border-amber-400/30">
+                    100% Free
+                  </span>
+                </div>
+
+                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed pt-1">
+                  "Every pregnancy comes with questions, doubts and new experiences. Whether it's your first pregnancy or you've been through it before, every journey can bring something new to learn. Join Dr. Nandhini where we discuss early pregnancy doubts, food and nutrition, exercise, common symptoms and warning signs. Your pregnancy questions deserve answers. Let's understand this journey together!"
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row lg:flex-col items-stretch lg:items-end gap-3 shrink-0 pt-2 lg:pt-0">
+                <button
+                  onClick={() => setRegistrationOpen(true)}
+                  className="px-6 py-3.5 rounded-2xl font-extrabold text-xs sm:text-sm text-slate-950 bg-emerald-400 hover:bg-emerald-300 shadow-lg shadow-emerald-950/40 active:scale-95 transition-all flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+                >
+                  <MessageCircle className="w-4 h-4 text-slate-950" />
+                  <span>Register via WhatsApp Form</span>
+                </button>
+
+                <a
+                  href={EPISODE_2_DETAILS.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-3 rounded-2xl font-bold text-xs text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
+                >
+                  <span>1-Click Register ({WISDACARE_PHONE_DISPLAY}) ↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
           {/* Section Header: Clearly Identifies Motherhood Diaries as a Webseries Under WisdaCare */}
           <div className="space-y-2 mb-8 max-w-3xl">
             <div className="flex items-center gap-2.5 flex-wrap">
@@ -237,10 +312,10 @@ export const WisdaCareHub: React.FC<WisdaCareHubProps> = ({ onOpenEnquiry }) => 
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-[#0a2558] flex items-center gap-1.5">
                     <Calendar className="w-4 h-4 text-[#168038]" />
-                    <span>Webinar Broadcast History</span>
+                    <span>Episodes &amp; Broadcast Schedule</span>
                   </span>
                   <span className="text-[11px] text-emerald-800 font-semibold bg-emerald-100/70 px-2.5 py-0.5 rounded-full">
-                    Completed Live on Nov 1
+                    Episode 1 Concluded · Episode 2 Registering Now
                   </span>
                 </div>
 
@@ -248,11 +323,19 @@ export const WisdaCareHub: React.FC<WisdaCareHubProps> = ({ onOpenEnquiry }) => 
                   {WEBINAR_FEATURE.calendar.map((item) => (
                     <div
                       key={item.id}
-                      className="p-4 rounded-2xl border border-emerald-300 bg-white shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4"
+                      className={`p-4 sm:p-5 rounded-2xl border transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 ${
+                        item.status === 'upcoming'
+                          ? 'border-emerald-400 bg-emerald-50/40 shadow-sm'
+                          : 'border-slate-200 bg-white shadow-2xs'
+                      }`}
                     >
                       <div className="flex items-start gap-3.5">
                         {/* Calendar Date Visual Tile */}
-                        <div className="w-14 h-14 rounded-2xl shrink-0 flex flex-col items-center justify-center border text-center shadow-2xs bg-[#168038] border-emerald-700 text-white">
+                        <div className={`w-14 h-14 rounded-2xl shrink-0 flex flex-col items-center justify-center border text-center shadow-2xs ${
+                          item.status === 'upcoming'
+                            ? 'bg-[#168038] border-emerald-700 text-white'
+                            : 'bg-slate-100 border-slate-300 text-slate-700'
+                        }`}>
                           <span className="text-[10px] font-bold uppercase tracking-wider leading-none">
                             {item.monthShort}
                           </span>
@@ -264,7 +347,11 @@ export const WisdaCareHub: React.FC<WisdaCareHubProps> = ({ onOpenEnquiry }) => 
                         {/* Session Info */}
                         <div className="space-y-1">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 border border-emerald-300">
+                            <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${
+                              item.status === 'upcoming'
+                                ? 'bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold'
+                                : 'bg-slate-100 text-slate-600 border border-slate-200'
+                            }`}>
                               {item.statusBadge}
                             </span>
                             <span className="text-xs text-slate-500 flex items-center gap-1">
@@ -272,12 +359,18 @@ export const WisdaCareHub: React.FC<WisdaCareHubProps> = ({ onOpenEnquiry }) => 
                               {item.time}
                             </span>
                           </div>
-                          <h5 className="font-bold text-slate-900 text-sm">
+                          <h5 className="font-bold text-slate-900 text-sm sm:text-base">
                             {item.title}
                           </h5>
-                          <p className="text-xs text-emerald-800 font-medium">
-                            {item.speakers}
-                          </p>
+                          <div className="flex items-center gap-2 text-xs flex-wrap">
+                            <span className="text-emerald-800 font-bold">
+                              {item.speakers}
+                            </span>
+                            <span className="text-slate-300">·</span>
+                            <span className="text-slate-600">
+                              {item.audience}
+                            </span>
+                          </div>
                           <div className="pt-1 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-600">
                             {item.topicHighlights.map((th, thIdx) => (
                               <span key={thIdx} className="flex items-center gap-1">
@@ -289,35 +382,38 @@ export const WisdaCareHub: React.FC<WisdaCareHubProps> = ({ onOpenEnquiry }) => 
                         </div>
                       </div>
 
-                      {/* Completed Status Pill */}
-                      <div className="shrink-0 flex items-center gap-2">
-                        <span className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-emerald-50 text-[#168038] border border-emerald-200 flex items-center gap-1">
-                          <CheckCircle2 className="w-3.5 h-3.5" />
-                          <span>Successfully Concluded</span>
-                        </span>
-                      </div>
+                      {/* Action Pill / Register Button */}
+                      {item.status === 'upcoming' ? (
+                        <div className="shrink-0 flex items-center gap-2 pt-2 md:pt-0">
+                          <button
+                            onClick={() => setRegistrationOpen(true)}
+                            className="px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-[#168038] hover:bg-[#136e2f] shadow-xs flex items-center gap-1.5 transition-all active:scale-95 whitespace-nowrap cursor-pointer"
+                          >
+                            <MessageCircle className="w-3.5 h-3.5" />
+                            <span>Register via WhatsApp</span>
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="shrink-0 flex items-center gap-2 pt-2 md:pt-0">
+                          <span className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 border border-slate-200 flex items-center gap-1">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                            <span>Successfully Completed</span>
+                          </span>
+                        </div>
+                      )}
                     </div>
                   ))}
-
-                  {/* Future Sessions Upcoming Notice */}
-                  <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-2.5 text-xs text-slate-600">
-                    <Radio className="w-4 h-4 text-[#168038] shrink-0 mt-0.5 animate-pulse" />
-                    <div>
-                      <strong className="text-slate-800 block">Upcoming Live Sessions:</strong>
-                      <span>{WEBINAR_FEATURE.nextNotice}</span>
-                    </div>
-                  </div>
                 </div>
               </div>
 
               {/* CTA to Reserve on WhatsApp */}
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <button
-                  onClick={() => onOpenEnquiry('WisdaCare', 'Pregnancy & Motherhood (Motherhood Diaries)')}
-                  className="px-6 py-3.5 rounded-xl font-semibold text-xs sm:text-sm text-white bg-[#168038] hover:bg-[#136e2f] shadow-md shadow-emerald-700/20 active:scale-[0.99] transition-all flex items-center gap-2"
+                  onClick={() => setRegistrationOpen(true)}
+                  className="px-6 py-3.5 rounded-xl font-semibold text-xs sm:text-sm text-white bg-[#168038] hover:bg-[#136e2f] shadow-md shadow-emerald-700/20 active:scale-[0.99] transition-all flex items-center gap-2 cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  <span>Reserve Seat on WhatsApp ({CARE_PHONE_DISPLAY}) ↗</span>
+                  <span>Register for Dec 12 Webinar via WhatsApp ({WISDACARE_PHONE_DISPLAY}) ↗</span>
                 </button>
 
                 <button
@@ -344,6 +440,12 @@ export const WisdaCareHub: React.FC<WisdaCareHubProps> = ({ onOpenEnquiry }) => 
           </div>
         </div>
       </div>
+
+      {/* Motherhood Diaries Episode 2 Registration Modal */}
+      <MotherhoodRegistrationModal
+        isOpen={registrationOpen}
+        onClose={() => setRegistrationOpen(false)}
+      />
     </section>
   );
 };
